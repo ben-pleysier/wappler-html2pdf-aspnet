@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+  This is a SAMPLE .csproj snippet showing required dependencies
+  Copy the PackageReference section into your actual project's .csproj file
+-->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <!-- Or use: net7.0, net8.0, netcoreapp3.1, net5.0 -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- REQUIRED: PuppeteerSharp for HTML to PDF conversion -->
+    <PackageReference Include="PuppeteerSharp" Version="11.0.0" />
+    
+    <!-- 
+      Recommended: Ensure you have these if not already included
+      (Usually included by default in ASP.NET projects)
+    -->
+    <PackageReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <!-- 
+    OPTIONAL: Configure output paths for organized builds
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishDir>bin\Release\publish\</PublishDir>
+  </PropertyGroup>
+
+</Project>
+
+<!--
+  INSTALLATION INSTRUCTIONS:
+  
+  1. Open your project's .csproj file
+  2. Find the <ItemGroup> section with other PackageReference entries
+  3. Add this line:
+     <PackageReference Include="PuppeteerSharp" Version="11.0.0" />
+  4. Save the file
+  5. Run: dotnet restore
+  6. Rebuild your project
+  
+  ALTERNATIVE: Use NuGet Package Manager in Visual Studio:
+  - Right-click project → Manage NuGet Packages
+  - Search for "PuppeteerSharp"
+  - Install version 11.0.0 or higher
+  
+  VERIFICATION:
+  Run: dotnet list package
+  You should see: PuppeteerSharp    11.0.0
+-->

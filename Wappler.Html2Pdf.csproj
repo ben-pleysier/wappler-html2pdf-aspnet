@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target multiple frameworks for maximum compatibility -->
+    <TargetFrameworks>netcoreapp3.1;net5.0;net6.0;net7.0;net8.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    
+    <!-- Package Information -->
+    <PackageId>Benpley.Wappler.Html2Pdf</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Ben Pleysier</Authors>
+    <Company>Ben Pleysier</Company>
+    <Description>Convert HTML to PDF using PuppeteerSharp in Wappler Server Connect for ASP.NET projects. Provides the same functionality as the Node.js version with 100% API compatibility.</Description>
+    <Copyright>Copyright (c) 2024 Ben Pleysier</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/benpley/wappler-html2pdf</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/benpley/wappler-html2pdf</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>wappler;pdf;html;puppeteer;server-connect;aspnet;html2pdf</PackageTags>
+    <PackageReadmeFile>README-ASPNET.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    
+    <!-- Build settings -->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Main dependency -->
+    <PackageReference Include="PuppeteerSharp" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Include documentation in package -->
+    <None Include="README-ASPNET.md" Pack="true" PackagePath="\" />
+    <None Include="INSTALLATION-GUIDE-ASPNET.md" Pack="true" PackagePath="docs\" />
+    <None Include="TROUBLESHOOTING-ASPNET.md" Pack="true" PackagePath="docs\" />
+    <None Include="MIGRATION-GUIDE.md" Pack="true" PackagePath="docs\" />
+    <None Include="LICENSE.md" Pack="true" PackagePath="\" />
+    
+    <!-- Include HJSON definition files -->
+    <None Include="server_connect/modules/html2pdf-aspnet.hjson" Pack="true" PackagePath="content\ServerConnect\Modules\" />
+  </ItemGroup>
+
+  <!-- Optional: Include package icon if you have one -->
+  <!-- <ItemGroup>
+    <None Include="icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup> -->
+
+</Project>
